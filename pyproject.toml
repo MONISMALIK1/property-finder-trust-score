@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trustscore"
+version = "1.0.0"
+description = "Listing Trust Score — flags fake, duplicate and bait property listings"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "Pillow>=10.0",
+    "ImageHash>=4.3",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+]
+
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.30", "altair>=5.0"]
+api = ["fastapi>=0.110", "uvicorn[standard]>=0.27"]
+clip = ["torch>=2.0", "transformers>=4.38", "ftfy", "regex"]
+dev = ["pytest>=7.0", "ruff>=0.4"]
+
+[project.scripts]
+trustscore = "trustscore.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["trustscore*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
