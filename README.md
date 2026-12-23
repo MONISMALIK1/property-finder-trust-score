@@ -1,13 +1,13 @@
 # Property Finder — Listing Trust Score
 
-A prototype ML layer that flags **fake / duplicate / bait** property listings
-*before* a user wastes time on them — built as a targeted outreach demo for
-**Property Finder** (Dubai's proptech unicorn, currently hiring a Machine
-Learning / GenAI Engineer).
+[![tests](https://github.com/MONISMALIK1/property-finder-trust-score/actions/workflows/tests.yml/badge.svg)](https://github.com/MONISMALIK1/property-finder-trust-score/actions/workflows/tests.yml)
 
-> **The pitch in one line:** *"I ran a trust-scoring layer over a Property-Finder-style
-> listing set and it auto-flagged 13% of listings as suspicious — including the
-> stolen-photo + bait-price scams your reviews complain about — in under a second."*
+A prototype ML layer that flags **fake / duplicate / bait** property listings
+*before* a user wastes time on them. It is an independent concept prototype, not
+affiliated with Property Finder, and runs on synthetic data.
+
+On the synthetic sample it flags 13% of listings as suspicious, including the planted
+stolen-photo and bait-price cases.
 
 **This repo is a proper installable package (`trustscore/`):**
 1. **Scoring core** — `trustscore/signals.py`, `scoring.py`, `pipeline.py` (the ML logic),
@@ -32,8 +32,7 @@ Property Finder's own public feedback is full of the same complaints:
   fake listings**, and portals are "feeling the pinch"
   — [Gulf News](https://gulfnews.com/business/property/dubais-crackdown-on-fake-property-listings-hits-its-mark---and-online-portals-feel-the-pinch-1.1724731587519).
 
-So this is a **forced-to-fix-now** problem, not a nice-to-have — exactly the kind
-of thing their new ML hire will be asked to work on.
+So this is a problem portals are under real pressure to fix.
 
 ---
 
@@ -139,53 +138,10 @@ print(summarise(scored))
 
 ---
 
-## The 90-second demo script (for the Loom)
-
-1. **Frame the problem (10s):** "Your reviews and the RERA crackdown both point at
-   fake/duplicate listings. I built a trust layer for it."
-2. **Show the dashboard (40s):** point at the **"13% flagged"** metric → click a
-   **Low-trust** listing → show the photo + the exact reasons ("stolen photo from a
-   different agent **and** priced at 47% of the area median").
-3. **Show it's principled, not magic (20s):** "Three explainable signals —
-   perceptual hashing, a robust price test, and CLIP — each tunable by your team."
-4. **Close (20s):** "This is a toy dataset; on your real inventory it becomes a
-   pre-publish gate or a reviewer queue. I'd love to build the real version with you."
-
----
-
-## Who to approach & how
-
-**Company: Property Finder** (this prototype is proptech-specific — send it here, not Tabby).
-
-- **Who:** the **AI & Data Science team lead** or the **hiring manager on the ML /
-  GenAI Engineer role**. On LinkedIn, search *"Property Finder"* + filter People by
-  titles like *Data Science Manager / Head of AI / ML Engineering Manager*. The
-  person who would *manage* the open role is your target — not a generic recruiter.
-- **How:** DM or email a **short note + a 90-sec Loom of this dashboard**. Do **not**
-  apply through the careers portal first; lead with the demo.
-
-**Message template:**
-
-> Hi [Name] — I saw Property Finder is hiring an ML/GenAI engineer. A lot of your
-> reviews (and the RERA crackdown) point at fake/duplicate listings, so I built a
-> small prototype that tackles it: a "Listing Trust Score" using perceptual hashing
-> for duplicate photos, a robust price-outlier test for bait pricing, and CLIP for
-> photo-vs-description mismatch.
->
-> On a Property-Finder-style sample it auto-flagged ~13% of listings, including the
-> stolen-photo + bait-price scams. 90-second demo here: [Loom link].
->
-> No agenda — I just like this problem and would love to build the real version on
-> your team. Happy to walk through how it'd scale to your live inventory.
->
-> [Your name] · GitHub: MONISMALIK1 · [portfolio]
-
----
-
-## Honest limitations (say these before they ask — it builds credibility)
+## Limitations
 
 - Data is **synthetic**; real photos make CLIP and dedup far stronger.
 - The duplicate scan is O(n²) — fine for a demo; production needs hash-bucketing /
   a BK-tree or a vector index for millions of images.
 - Thresholds (`near_dup_distance`, `bait_ratio`, CLIP `min_similarity`) need
-  calibration on real labelled data — that's a great "first 30 days" conversation.
+  calibration on real labelled data.

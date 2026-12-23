@@ -42,7 +42,7 @@ through false positives.
 
 ## 2. Scale estimation (back-of-envelope)
 
-Assumptions (label them — interviewers reward this):
+Assumptions:
 
 - Active listings: **~1.5M**; avg **8 images** each → **~12M images**.
 - Writes: **40k new + 120k updated listings/day ≈ 160k events/day**
